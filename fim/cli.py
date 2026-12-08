@@ -1,4 +1,5 @@
 import argparse
+import json
 import logging
 import os
 import sys
@@ -25,6 +26,7 @@ def main(argv=None):
     p.add_argument("--baseline", default="baseline.json")
     p.add_argument("--log", default="fim.log")
     p.add_argument("--ignore", action="append", default=[], help="pattern (init only)")
+    p.add_argument("--json", action="store_true", help="print results as JSON")
     args = p.parse_args(argv)
 
     key = os.getenv("FIM_KEY")
@@ -55,7 +57,10 @@ def main(argv=None):
     if args.command != "init":
         for line in lines:
             logging.info(line)
-        print("\n".join(lines) or "No changes detected.")
+        if args.json:
+            print(json.dumps(changes))
+        else:
+            print("\n".join(lines) or "No changes detected.")
 
     if args.command == "check":
         if lines:

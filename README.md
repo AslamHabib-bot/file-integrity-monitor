@@ -7,6 +7,7 @@ Python 3.8+, no external libraries.
     python3 -m fim.cli init /path/to/folder --ignore "*.log"
     python3 -m fim.cli check /path/to/folder
     python3 -m fim.cli update /path/to/folder  # accept reviewed changes
+    python3 -m fim.cli check /path/to/folder --json   # JSON output
 
 On Windows use `python` instead of `python3`.
 Exit codes for `check`: 0 clean, 1 changes or unreadable files, 2 error.
